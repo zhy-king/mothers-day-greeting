@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="母亲节快乐">
+<meta property="og:description" content="祝天下所有的妈妈，母亲节快乐！健康平安，幸福美满。">
+<meta property="og:type" content="website">
+<title>母亲节快乐</title>
+<style>
+:root {
+  --rose: #D4888A;
+  --rose-deep: #B86164;
+  --rose-light: #F2D4D6;
+  --gold: #C9A96E;
+  --gold-light: #E8D5B0;
+  --cream: #FDF8F4;
+  --card-bg: #FFFFFF;
+  --text: #5C3D3F;
+  --text-secondary: #9B7B7D;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--cream);
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", serif;
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 100vh;
+}
+
+/* 花瓣 */
+#petalCanvas {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 100;
+}
+
+.page {
+  max-width: 420px; margin: 0 auto;
+  position: relative; z-index: 1;
+  padding-bottom: 40px;
+}
+
+/* ===== Hero ===== */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56px 24px 44px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: -30px;
+  width: 240px; height: 240px;
+  background: radial-gradient(circle, rgba(244,200,200,0.3) 0%, transparent 70%);
+  border-radius: 50%; z-index: 0;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -30px; right: -20px;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(232,213,176,0.25) 0%, transparent 70%);
+  border-radius: 50%; z-index: 0;
+}
+
+.hero-badge {
+  background: linear-gradient(135deg, var(--rose-light), #FDE8E9);
+  border: 1px solid rgba(212,136,138,0.2);
+  border-radius: 20px;
+  padding: 6px 24px;
+  margin-bottom: 18px;
+  z-index: 1;
+  font-size: 13px; color: var(--rose-deep);
+  letter-spacing: 3px;
+  opacity: 0;
+  animation: fadeIn 0.6s 0.2s ease both;
+}
+
+.hero-subtitle {
+  font-size: 15px; color: var(--text-secondary);
+  letter-spacing: 8px; margin-bottom: 10px;
+  z-index: 1;
+  opacity: 0;
+  animation: fadeIn 0.6s 0.4s ease both;
+}
+
+.hero-title {
+  display: flex; gap: 4px; z-index: 1; margin-bottom: 20px;
+}
+.hero-title span {
+  font-size: 50px; font-weight: 700; color: var(--rose-deep);
+  opacity: 0;
+  animation: charReveal 0.5s cubic-bezier(.22,.61,.36,1) forwards;
+  text-shadow: 0 2px 6px rgba(184,97,100,0.15);
+}
+.hero-title span:nth-child(1) { animation-delay: 0.5s; }
+.hero-title span:nth-child(2) { animation-delay: 0.58s; }
+.hero-title span:nth-child(3) { animation-delay: 0.66s; }
+.hero-title span:nth-child(4) { animation-delay: 0.74s; }
+.hero-title span:nth-child(5) { animation-delay: 0.82s; }
+
+@keyframes charReveal {
+  from { opacity: 0; transform: translateY(14px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* 康乃馨 */
+.flower-wrap { z-index: 1; animation: floatFlower 3s ease-in-out infinite; }
+@keyframes floatFlower { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
+.carnation { position: relative; width: 72px; height: 110px; }
+.petal { position: absolute; border-radius: 50%; background: linear-gradient(135deg,#F2A6A9,#E88186); }
+.p1 { width:26px;height:26px;top:0;left:23px } .p2 { width:24px;height:24px;top:3px;left:10px }
+.p3 { width:24px;height:24px;top:3px;right:10px } .p4 { width:22px;height:22px;top:12px;left:5px }
+.p5 { width:22px;height:22px;top:12px;right:5px }
+.petal-center { position:absolute;width:14px;height:14px;background:radial-gradient(circle,#FDE0D3,#F5C4B8);border-radius:50%;top:10px;left:29px }
+.stem { position:absolute;width:3px;height:50px;background:linear-gradient(to bottom,#8FBC8F,#7AAA7A);border-radius:2px;top:36px;left:34px }
+.leaf { position:absolute;width:20px;height:10px;background:linear-gradient(135deg,#9DC89D,#8FBC8F);border-radius:50% }
+.l1 { top:48px;left:16px;transform:rotate(-30deg) } .l2 { top:60px;right:16px;transform:rotate(25deg) }
+
+/* ===== 祝福卡片 ===== */
+.card-wrap {
+  padding: 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.bless-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  padding: 24px 20px;
+  box-shadow: 0 4px 20px rgba(180,130,130,0.1);
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  animation: fadeInUp 0.7s ease both;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.bless-card:nth-child(1) { animation-delay: 1.0s; }
+.bless-card:nth-child(2) { animation-delay: 1.15s; }
+.bless-card:nth-child(3) { animation-delay: 1.3s; }
+.bless-card:nth-child(4) { animation-delay: 1.45s; }
+
+.bless-card:active {
+  transform: scale(0.98);
+  box-shadow: 0 6px 26px rgba(180,130,130,0.18);
+}
+
+.bless-card .card-top {
+  width: 100%; height: 3px;
+  background: linear-gradient(90deg, var(--rose-light), var(--gold-light), var(--rose-light));
+  position: absolute;
+  top: 0; left: 0;
+}
+
+.bless-card .card-label {
+  font-size: 12px; color: var(--gold);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.bless-card .card-text {
+  font-size: 15px; line-height: 1.8;
+  color: var(--text);
+  display: block;
+}
+
+.bless-card .card-to {
+  margin-top: 12px;
+  font-size: 13px; color: var(--rose);
+  font-style: italic;
+  letter-spacing: 1px;
+}
+
+.bless-card .card-emoji {
+  position: absolute;
+  bottom: 14px; right: 18px;
+  font-size: 28px;
+  opacity: 0.6;
+}
+
+/* ===== 自定义发送区 ===== */
+.send-section {
+  padding: 0 18px 28px;
+  opacity: 0;
+  animation: fadeInUp 0.7s 1.6s ease both;
+}
+
+.send-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  text-align: center;
+  margin-bottom: 12px;
+  letter-spacing: 2px;
+}
+
+.send-input-wrap {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.send-input {
+  flex: 1;
+  height: 46px;
+  border: 1.5px solid var(--rose-light);
+  border-radius: 23px;
+  padding: 0 18px;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--card-bg);
+  outline: none;
+  transition: border-color 0.3s;
+}
+.send-input:focus { border-color: var(--rose); }
+.send-input::placeholder { color: #C4A8A9; }
+
+.send-btn {
+  height: 46px;
+  padding: 0 24px;
+  border: none;
+  border-radius: 23px;
+  background: linear-gradient(135deg, #E8989B, #D07074);
+  color: #fff;
+  font-size: 15px; font-weight: 600;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(200,120,125,0.3);
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.send-btn:active { transform: scale(0.96); }
+
+/* ===== 弹层祝福 ===== */
+.blessing-overlay {
+  position: fixed; inset: 0;
+  background: var(--cream);
+  z-index: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.5s ease;
+  overflow: hidden;
+}
+.blessing-overlay.show { opacity: 1; pointer-events: auto; }
+
+.close-btn {
+  position: absolute;
+  top: 30px; right: 24px;
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.85);
+  border: none; font-size: 20px;
+  color: var(--rose);
+  cursor: pointer;
+  z-index: 510;
+  box-shadow: 0 2px 10px rgba(180,130,130,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.close-btn:active { transform: scale(0.9); }
+
+#fallCanvas {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 501;
+}
+
+/* 大爱心 */
+.giant-heart-box {
+  position: relative;
+  width: 380px; height: 420px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 502;
+}
+.giant-heart {
+  position: absolute; width: 100%; height: 100%; pointer-events: none;
+}
+.giant-heart::before,
+.giant-heart::after {
+  content: '';
+  position: absolute; top: 0;
+  width: 195px; height: 320px;
+  border-radius: 195px 195px 0 0;
+  background: linear-gradient(180deg, rgba(232,152,155,0.30), rgba(212,136,138,0.14), rgba(255,200,200,0.06));
+  box-shadow: 0 0 50px rgba(212,136,138,0.22), 0 0 120px rgba(212,136,138,0.14), inset 0 0 90px rgba(255,255,255,0.20);
+  border: 3px solid rgba(212,136,138,0.45);
+  border-bottom: none;
+}
+.giant-heart::before { left: -2px; transform: rotate(-45deg); transform-origin: 100% 100%; }
+.giant-heart::after { right: -2px; transform: rotate(45deg); transform-origin: 0 100%; }
+
+.heart-content {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 20px 16px;
+  width: 200px;
+}
+
+.countdown-bar {
+  display: flex; align-items: center; justify-content: center;
+  height: 80px; z-index: 503; margin-bottom: 4px;
+}
+.countdown-num {
+  font-size: 60px; font-weight: 900; color: var(--rose-deep);
+  opacity: 0; transform: scale(0.4);
+  transition: all 0.45s cubic-bezier(.22,.61,.36,1);
+}
+.countdown-num.pop { opacity:1; transform:scale(1); animation:numPop 0.45s cubic-bezier(.22,.61,.36,1); }
+.countdown-num.fade { opacity:0; transform:scale(1.6); transition:all 0.35s ease-in; }
+
+@keyframes numPop {
+  0%{transform:scale(0.4)} 55%{transform:scale(1.2)} 100%{transform:scale(1)}
+}
+
+.blessing-lines {
+  display: flex; flex-direction: column;
+  align-items: center; gap: 16px;
+  opacity: 0; transition: opacity 0.5s ease;
+}
+.blessing-lines.visible { opacity: 1; }
+
+.blessing-line {
+  font-size: 30px; font-weight: 700; color: var(--rose-deep);
+  opacity: 0; transform: translateY(30px);
+  letter-spacing: 3px;
+  text-shadow: 0 2px 6px rgba(184,97,100,0.1);
+}
+.blessing-line.bounce {
+  animation: bounceWord 0.65s cubic-bezier(.22,.61,.36,1) forwards;
+}
+.blessing-line.emphasis {
+  font-size: 36px;
+  background: linear-gradient(135deg, #E88186, #C87075);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@keyframes bounceWord {
+  0%{opacity:0;transform:translateY(30px) scale(.85)}
+  45%{opacity:1;transform:translateY(-8px) scale(1.06)}
+  65%{transform:translateY(3px) scale(.98)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.final-big-heart {
+  font-size: 70px;
+  opacity: 0; transform: scale(0);
+  transition: all 0.7s cubic-bezier(.22,.61,.36,1);
+}
+.final-big-heart.reveal { opacity:1; transform:scale(1); animation:finalPulse 1s ease-in-out infinite; }
+@keyframes finalPulse { 0%,100%{transform:scale(1)} 20%{transform:scale(1.15)} 40%{transform:scale(1)} }
+
+/* 外部漂浮 */
+.float-blessing {
+  position: absolute; font-size: 15px; font-weight: 600;
+  color: var(--rose); pointer-events: none;
+  z-index: 500; opacity: 0; white-space: nowrap;
+  text-shadow: 0 1px 4px rgba(184,97,100,0.12);
+  animation: floatBlessing 4s ease-in-out forwards;
+}
+
+@keyframes floatBlessing {
+  0%  {opacity:0;transform:translate(0,0) scale(.5) rotate(-8deg)}
+  15% {opacity:.9;transform:translate(8px,-18px) scale(1.05) rotate(3deg)}
+  35% {opacity:.6;transform:translate(-5px,-35px) scale(.95) rotate(-2deg)}
+  60% {opacity:.35;transform:translate(12px,-55px) scale(.85) rotate(5deg)}
+  85% {opacity:.1;transform:translate(-8px,-75px) scale(.7) rotate(-4deg)}
+  100%{opacity:0;transform:translate(0,-95px) scale(.6) rotate(0)}
+}
+
+/* ===== 底部 ===== */
+.footer {
+  text-align: center; padding: 20px 20px 30px;
+  opacity: 0; animation: fadeIn 0.6s 1.8s ease both;
+}
+.footer h3 {
+  font-size: 20px; color: var(--rose-deep);
+  letter-spacing: 2px; margin-bottom: 8px;
+}
+.footer .hearts {
+  display: flex; justify-content: center; gap: 8px; margin-bottom: 8px;
+}
+.footer .hearts span {
+  font-size: 20px; color: var(--rose);
+  animation: heartBeat 1.6s ease-in-out infinite;
+}
+.footer .hearts span:nth-child(2) { animation-delay: 0.3s; }
+.footer .hearts span:nth-child(3) { animation-delay: 0.6s; }
+@keyframes heartBeat {
+  0%,100%{transform:scale(1);opacity:.45} 50%{transform:scale(1.3);opacity:1}
+}
+.footer .sub {
+  font-size: 13px; color: var(--text-secondary);
+  letter-spacing: 2px; display: block;
+}
+
+/* Toast */
+.toast {
+  position: fixed; top: 50%; left: 50%;
+  transform: translate(-50%,-50%) scale(.8);
+  background: rgba(92,61,63,.92); color: #fff;
+  padding: 12px 26px; border-radius: 20px;
+  font-size: 14px; letter-spacing: 1px;
+  z-index: 600; opacity: 0; pointer-events: none;
+  transition: all .3s cubic-bezier(.22,.61,.36,1);
+  white-space: nowrap;
+}
+.toast.show { opacity:1; transform:translate(-50%,-50%) scale(1); }
+
+/* 微信分享引导 */
+.share-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,.7);
+  z-index: 700;
+  display: flex; align-items: flex-start; justify-content: flex-end;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+}
+.share-overlay.show { opacity:1; pointer-events:auto; }
+.share-overlay .arrow {
+  margin: 10px 16px 0 0;
+  font-size: 15px; color: #fff; text-align: right;
+}
+.share-overlay .arrow .icon { font-size: 48px; display: block; }
+</style>
+</head>
+<body>
+
+<canvas id="petalCanvas"></canvas>
+<div class="page">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-badge">2026.05.10</div>
+    <div class="hero-subtitle">祝天下所有的妈妈</div>
+    <div class="hero-title">
+      <span>母</span><span>亲</span><span>节</span><span>快</span><span>乐</span>
+    </div>
+    <div class="flower-wrap">
+      <div class="carnation">
+        <div class="petal p1"></div><div class="petal p2"></div>
+        <div class="petal p3"></div><div class="petal p4"></div>
+        <div class="petal p5"></div>
+        <div class="petal-center"></div>
+        <div class="stem"></div>
+        <div class="leaf l1"></div><div class="leaf l2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 祝福卡片 -->
+  <div class="card-wrap">
+    <div class="bless-card" onclick="openBlessing('妈妈')">
+      <div class="card-top"></div>
+      <span class="card-label">To Mom</span>
+      <span class="card-text">祝我最亲爱的妈妈，身体健康，笑口常开。感谢您所有的付出与爱护。</span>
+      <span class="card-to">— 点此发送给妈妈</span>
+      <span class="card-emoji">👩‍👧</span>
+    </div>
+
+    <div class="bless-card" onclick="openBlessing('阿姨')">
+      <div class="card-top" style="background:linear-gradient(90deg,#E8D5B0,#F2D4D6,#E8D5B0)"></div>
+      <span class="card-label" style="color:#B8A068">To Aunt</span>
+      <span class="card-text">祝阿姨母亲节快乐，永葆青春，家庭美满幸福。</span>
+      <span class="card-to">— 点此发送给阿姨</span>
+      <span class="card-emoji">🌸</span>
+    </div>
+
+    <div class="bless-card" onclick="openBlessing('奶奶')">
+      <div class="card-top" style="background:linear-gradient(90deg,#FDE0D3,#F2D4D6,#FDE0D3)"></div>
+      <span class="card-label" style="color:#D4956A">To Grandma</span>
+      <span class="card-text">祝奶奶/外婆母亲节快乐，福寿安康，天天开心。</span>
+      <span class="card-to">— 点此发送给奶奶/外婆</span>
+      <span class="card-emoji">👵</span>
+    </div>
+
+    <div class="bless-card" onclick="openBlessing('所有的妈妈')">
+      <div class="card-top" style="background:linear-gradient(90deg,#E8989B,#E8A0A4,#E8989B)"></div>
+      <span class="card-label" style="color:#C87075">To All Moms</span>
+      <span class="card-text">祝天下所有的妈妈，母亲节快乐！你们是世界上最伟大的人。</span>
+      <span class="card-to">— 点此发送给好友</span>
+      <span class="card-emoji">🌍</span>
+    </div>
+  </div>
+
+  <!-- 自定义称呼发送 -->
+  <div class="send-section">
+    <div class="send-label">💬 自定义称呼，发送专属祝福</div>
+    <div class="send-input-wrap">
+      <input class="send-input" id="customName" placeholder="输入称呼，如：姑姑、舅妈…" maxlength="12">
+      <button class="send-btn" onclick="openBlessingCustom()">发送</button>
+    </div>
+  </div>
+
+  <!-- 底部 -->
+  <div class="footer">
+    <h3>祝所有妈妈，节日快乐</h3>
+    <div class="hearts"><span>♥</span><span>♥</span><span>♥</span></div>
+    <span class="sub">母亲节快乐 · 每年五月的第二个星期日</span>
+  </div>
+
+</div>
+
+<!-- ========== 祝福弹层 ========== -->
+<div class="blessing-overlay" id="blessingOverlay">
+  <canvas id="fallCanvas"></canvas>
+  <button class="close-btn" onclick="closeBlessing()">✕</button>
+
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;z-index:502">
+
+    <div class="countdown-bar">
+      <span class="countdown-num" id="num3">3</span>
+      <span class="countdown-num" id="num2">2</span>
+      <span class="countdown-num" id="num1">1</span>
+    </div>
+
+    <div id="floatBlessings" style="position:absolute;inset:0;pointer-events:none;z-index:500"></div>
+
+    <div class="giant-heart-box" id="giantHeartBox" style="opacity:0;transition:opacity 0.6s ease">
+      <div class="giant-heart"></div>
+      <div class="heart-content">
+        <div class="blessing-lines" id="blessingLines">
+          <span class="blessing-line" id="lineName">妈妈</span>
+          <span class="blessing-line">节日快乐</span>
+          <span class="blessing-line">健康平安</span>
+          <span class="blessing-line emphasis">永远幸福</span>
+        </div>
+        <span class="final-big-heart" id="finalHeart">❤️</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+<!-- 微信分享引导 -->
+<div class="share-overlay" id="shareOverlay" onclick="this.classList.remove('show')">
+  <div class="arrow">
+    <span class="icon">☝</span>
+    点击右上角<br>「发送给朋友」<br>分享祝福 💝
+  </div>
+</div>
+
+<script>
+// ===== 花瓣动画 =====
+const canvas = document.getElementById('petalCanvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize() { W=canvas.width=innerWidth; H=canvas.height=innerHeight; }
+resize(); window.addEventListener('resize', resize);
+
+const petals = [];
+for (let i = 0; i < 28; i++) {
+  petals.push({
+    x: Math.random()*W, y: -60-Math.random()*H,
+    size: 7+Math.random()*12,
+    speed: .3+Math.random()*1.1,
+    drift: (Math.random()-.5)*.7,
+    rotation: Math.random()*360,
+    rotSpeed: (Math.random()-.5)*1.8,
+    opacity: .2+Math.random()*.45,
+    color: Math.random()>.5?'#F2B8BA':'#F5D5C8'
+  });
+}
+(function loop(){
+  ctx.clearRect(0,0,W,H);
+  petals.forEach(p=>{
+    p.y+=p.speed;p.x+=p.drift;p.rotation+=p.rotSpeed;
+    if(p.y>H+60){p.y=-60;p.x=Math.random()*W}
+    if(p.x>W+40)p.x=-40;if(p.x<-40)p.x=W+40;
+    ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rotation*Math.PI/180);
+    ctx.globalAlpha=p.opacity;ctx.beginPath();ctx.fillStyle=p.color;
+    const s=p.size;
+    ctx.moveTo(0,-s*.8);ctx.bezierCurveTo(s*.5,-s*.4,s*.5,s*.3,0,s*.6);
+    ctx.bezierCurveTo(-s*.5,s*.3,-s*.5,-s*.4,0,-s*.8);ctx.fill();ctx.restore();
+  });
+  requestAnimationFrame(loop);
+})();
+
+// ===== Toast =====
+let toastTimer;
+function showToast(text){
+  const t=document.getElementById('toast');
+  clearTimeout(toastTimer);
+  t.textContent=text;t.classList.add('show');
+  toastTimer=setTimeout(()=>t.classList.remove('show'),2000);
+}
+
+// ===== 祝福弹层逻辑 =====
+let fallAnimId=null,fallTimer=null,floatBlessTimer=null;
+let currentName = '';
+
+function openBlessing(name) {
+  currentName = name;
+  document.getElementById('lineName').textContent = name;
+  showOverlay();
+}
+
+function openBlessingCustom() {
+  const input = document.getElementById('customName');
+  const name = input.value.trim();
+  if (!name) { showToast('请输入一个称呼哦~'); return; }
+  currentName = name;
+  document.getElementById('lineName').textContent = name;
+  input.value = '';
+  showOverlay();
+}
+
+function showOverlay() {
+  const overlay = document.getElementById('blessingOverlay');
+  overlay.classList.add('show');
+
+  // 重置
+  ['num3','num2','num1'].forEach(id=>{
+    const el=document.getElementById(id);el.classList.remove('pop','fade');
+  });
+  document.querySelectorAll('.blessing-line').forEach(l=>l.classList.remove('bounce'));
+  document.getElementById('blessingLines').classList.remove('visible');
+  document.getElementById('finalHeart').classList.remove('reveal');
+  document.getElementById('giantHeartBox').style.opacity='0';
+  document.querySelectorAll('.float-blessing').forEach(el=>el.remove());
+
+  startFallCanvas();
+  setTimeout(()=>countdownStart(),300);
+}
+
+function closeBlessing() {
+  document.getElementById('blessingOverlay').classList.remove('show');
+  if(fallAnimId){cancelAnimationFrame(fallAnimId);fallAnimId=null}
+  if(fallTimer){clearInterval(fallTimer);fallTimer=null}
+  if(floatBlessTimer){clearInterval(floatBlessTimer);floatBlessTimer=null}
+  document.querySelectorAll('.float-blessing').forEach(el=>el.remove());
+}
+
+// ===== 倒计时 =====
+function countdownStart(){
+  const n3=document.getElementById('num3');
+  const n2=document.getElementById('num2');
+  const n1=document.getElementById('num1');
+  const heartBox=document.getElementById('giantHeartBox');
+
+  setTimeout(()=>n3.classList.add('pop'),0);
+  setTimeout(()=>{
+    n3.classList.add('fade');
+    setTimeout(()=>{n3.classList.remove('pop','fade');n2.classList.add('pop')},350);
+  },1000);
+  setTimeout(()=>{
+    n2.classList.add('fade');
+    setTimeout(()=>{n2.classList.remove('pop','fade');n1.classList.add('pop')},350);
+  },2000);
+  setTimeout(()=>{
+    n1.classList.add('fade');
+    setTimeout(()=>{
+      n1.classList.remove('pop','fade');
+      heartBox.style.opacity='1';
+      showWords();
+    },350);
+  },3000);
+}
+
+// ===== 文字跳动 =====
+function showWords(){
+  const linesEl=document.getElementById('blessingLines');
+  linesEl.classList.add('visible');
+  const lines=linesEl.querySelectorAll('.blessing-line');
+  lines.forEach((line,i)=>{
+    setTimeout(()=>line.classList.add('bounce'),i*650);
+  });
+  const totalDelay=lines.length*650+500;
+  setTimeout(()=>{
+    document.getElementById('finalHeart').classList.add('reveal');
+    setTimeout(()=>startFloatBlessings(),600);
+  },totalDelay);
+}
+
+// ===== 爱心鲜花飘落画布 =====
+function startFallCanvas(){
+  const fc=document.getElementById('fallCanvas');
+  const fctx=fc.getContext('2d');
+  fc.width=innerWidth;fc.height=innerHeight;
+
+  const items=[];
+  const hc=['#E88186','#F2A6A9','#E8989B','#D4888A','#F5C4B8','#E8A0A4','#F0B0B3','#E07075'];
+  const pc=['#F2B8BA','#F5D5C8','#FDE0D3','#F2D4D6','#FDE8E9','#F4C8CA'];
+
+  function mkItem(cv){
+    const t=Math.random()<.45?'heart':'petal';
+    const cx=cv.width/2,spread=cv.width*.8;
+    return {
+      type:t, x:cx+(Math.random()-.5)*spread, y:-40-Math.random()*cv.height,
+      size:t==='heart'?12+Math.random()*22:8+Math.random()*16,
+      speed:.5+Math.random()*1.8, drift:(Math.random()-.5)*1.1,
+      rotation:Math.random()*360, rotSpeed:(Math.random()-.5)*2.5,
+      opacity:.4+Math.random()*.55,
+      color:t==='heart'?hc[Math.floor(Math.random()*hc.length)]:pc[Math.floor(Math.random()*pc.length)],
+      swing:Math.random()*Math.PI*2, swingSpeed:.02+Math.random()*.04, swingAmp:15+Math.random()*35,
+    };
+  }
+
+  for(let i=0;i<40;i++)items.push(mkItem(fc));
+
+  function draw(){
+    fctx.clearRect(0,0,fc.width,fc.height);
+    items.forEach(item=>{
+      item.y+=item.speed;item.swing+=item.swingSpeed;
+      item.x+=item.drift+Math.sin(item.swing)*.6;item.rotation+=item.rotSpeed;
+      if(item.y>fc.height+60){item.y=-60;item.x=fc.width/2+(Math.random()-.5)*fc.width*.8}
+      if(item.x>fc.width+60)item.x=-60;if(item.x<-60)item.x=fc.width+60;
+      fctx.save();fctx.translate(item.x,item.y);fctx.rotate(item.rotation*Math.PI/180);
+      fctx.globalAlpha=item.opacity;fctx.fillStyle=item.color;
+      if(item.type==='heart'){
+        const s=item.size*.55;
+        fctx.beginPath();fctx.moveTo(0,s*.25);
+        fctx.bezierCurveTo(0,-s*.05,s*.5,-s*.25,s*.5,s*.35);
+        fctx.bezierCurveTo(s*.5,s*.75,0,s*1.15,0,s*1.25);
+        fctx.bezierCurveTo(0,s*1.15,-s*.5,s*.75,-s*.5,s*.35);
+        fctx.bezierCurveTo(-s*.5,-s*.25,0,-s*.05,0,s*.25);fctx.fill();
+      }else{
+        const s=item.size;
+        fctx.beginPath();fctx.moveTo(0,-s*.7);
+        fctx.bezierCurveTo(s*.45,-s*.35,s*.45,s*.25,0,s*.55);
+        fctx.bezierCurveTo(-s*.45,s*.25,-s*.45,-s*.35,0,-s*.7);fctx.fill();
+      }
+      fctx.restore();
+    });
+    fallAnimId=requestAnimationFrame(draw);
+  }
+  draw();
+  fallTimer=setInterval(()=>{if(items.length<70)items.push(mkItem(fc))},400);
+}
+
+// ===== 外部漂浮祝福语 =====
+function startFloatBlessings(){
+  const container=document.getElementById('floatBlessings');
+  if(!container)return;
+
+  const phrases=['永远爱你 ❤','最美妈妈 ✨','辛苦啦 🌸','爱你一万年 💕','健康快乐 🌿','幸福美满 💐','妈妈最棒 🏆','感恩有你 🌹','岁月静好 🍃','温柔如你 💗','甜蜜幸福 🍯','万事如意 🎀','笑口常开 😊','青春永驻 💖','平平安安 🕊','天天开心 🌻','顺心如意 🌷','福气满满 🧧'];
+
+  function spawnOne(){
+    const text=phrases[Math.floor(Math.random()*phrases.length)];
+    const el=document.createElement('span');
+    el.className='float-blessing';el.textContent=text;
+    const angle=Math.random()*Math.PI*2,radius=170+Math.random()*70;
+    el.style.left=`calc(50% + ${Math.cos(angle)*radius}px)`;
+    el.style.top=`calc(50% + ${Math.sin(angle)*radius}px)`;
+    el.style.fontSize=(13+Math.random()*10)+'px';
+    el.style.animationDuration=(3.5+Math.random()*3)+'s';
+    el.style.color=['#E88186','#D4888A','#E8989B','#C9A96E','#B86164','#E8A0A4'][Math.floor(Math.random()*6)];
+    container.appendChild(el);
+    setTimeout(()=>{if(el.parentNode)el.remove()},5000);
+  }
+
+  for(let i=0;i<12;i++)setTimeout(()=>spawnOne(),i*140);
+  floatBlessTimer=setInterval(()=>{
+    if(document.querySelectorAll('.float-blessing').length<25)spawnOne();
+  },600);
+}
+
+// 微信分享引导
+function showShareGuide(){
+  const ua=navigator.userAgent.toLowerCase();
+  if(ua.indexOf('micromessenger')>-1){
+    document.getElementById('shareOverlay').classList.add('show');
+    setTimeout(()=>document.getElementById('shareOverlay').classList.remove('show'),4000);
+  }else if(navigator.share){
+    navigator.share({title:'母亲节快乐',text:'💝 母亲节快乐！祝天下所有的妈妈幸福安康！',url:location.href}).catch(()=>{});
+  }else{
+    navigator.clipboard.writeText(location.href).then(()=>showToast('链接已复制，去微信粘贴发送吧 💝')).catch(()=>showToast('请截图分享给妈妈们吧 📸'));
+  }
+}
+
+// 每张卡片点击后也弹出分享引导
+document.querySelectorAll('.bless-card').forEach(card=>{
+  card.addEventListener('click',function(e){
+    // openBlessing 已经在上面的 onclick 中调用
+    setTimeout(showShareGuide, 5000);
+  });
+});
+</script>
+</body>
+</html>
